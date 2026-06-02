@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Madhav Sachdeva · PhD Researcher · University of Zurich</title>
+  <meta name="description" content="PhD candidate in Human-Centered Visual Analytics at the University of Zurich.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #faf9f7;
+      --text:     #1a1917;
+      --mid:      #5a5650;
+      --faint:    #9a9690;
+      --rule:     #e2ddd8;
+      --amber:    #b8621a;
+      --red:      #9b2c2c;
+      --green:    #2d6a4f;
+      --max:      860px;
+      --serif:    'Libre Baskerville', Georgia, serif;
+      --sans:     'Source Sans 3', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: #f5d9c0; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(250,249,247,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .nav-inner {
+      max-width: calc(var(--max) + 8rem);
+      margin: 0 auto;
+      padding: 0 4rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 52px;
+    }
+    .nav-name { font-family: var(--serif); font-size: 0.95rem; color: var(--text); text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 0.82rem; color: var(--mid); text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text); }
+
+    .page { max-width: calc(var(--max) + 8rem); margin: 0 auto; padding: 0 4rem; }
+
+    #hero {
+      padding-top: 6rem; padding-bottom: 5rem;
+      display: grid; grid-template-columns: 1fr 280px; gap: 5rem; align-items: start;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hero-name {
+      font-family: var(--serif); font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 700; line-height: 1.15; letter-spacing: -0.01em;
+      margin-bottom: 0.35em;
+      opacity: 0; animation: fadeup 0.6s 0.1s forwards;
+    }
+    .hero-role {
+      font-size: 1rem; color: var(--mid); margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeup 0.6s 0.22s forwards;
+    }
+    .hero-bio {
+      font-size: 1rem; line-height: 1.75; color: var(--mid);
+      max-width: 500px; margin-bottom: 1.75rem;
+      opacity: 0; animation: fadeup 0.6s 0.34s forwards;
+    }
+    .hero-bio strong { color: var(--text); font-weight: 600; }
+
+    .bio-tabs {
+      display: flex; flex-wrap: wrap;
+      margin-bottom: 1.5rem; border: 1px solid var(--rule); width: fit-content;
+      opacity: 0; animation: fadeup 0.6s 0.44s forwards;
+    }
+    .bio-tab {
+      font-family: var(--sans); font-size: 0.8rem;
+      padding: 0.45rem 1.1rem;
+      background: none; border: none; border-right: 1px solid var(--rule);
+      color: var(--mid); cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .bio-tab:last-child { border-right: none; }
+    .bio-tab:hover { background: #f0ede8; color: var(--text); }
+    .bio-tab.active { background: var(--text); color: var(--bg); }
+
+    .bio-panel {
+      display: none; font-size: 0.92rem; line-height: 1.75; color: var(--mid);
+      max-width: 480px; margin-bottom: 1.75rem;
+      border-left: 2px solid var(--amber); padding-left: 1rem;
+    }
+    .bio-panel.active { display: block; }
+    .bio-panel strong { color: var(--text); font-weight: 600; }
+
+    .hero-links {
+      display: flex; gap: 1.5rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeup 0.6s 0.54s forwards;
+    }
+    .hero-links a {
+      font-size: 0.85rem; color: var(--mid); text-decoration: none;
+      border-bottom: 1px solid var(--rule); padding-bottom: 1px;
+      transition: color 0.15s, border-color 0.15s; cursor: pointer;
+    }
+    .hero-links a:hover { color: var(--amber); border-color: var(--amber); }
+
+    .hero-right { opacity: 0; animation: fadeup 0.6s 0.3s forwards; }
+    .highlights-label {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--faint); margin-bottom: 1.25rem;
+    }
+    .highlight-item { padding: 1rem 0; border-top: 1px solid var(--rule); }
+    .highlight-item:last-child { border-bottom: 1px solid var(--rule); }
+    .highlight-title { font-family: var(--serif); font-size: 0.88rem; font-weight: 700; color: var(--amber); margin-bottom: 0.15rem; line-height: 1.3; }
+    .highlight-desc { font-size: 0.8rem; color: var(--mid); line-height: 1.5; }
+    .highlight-desc em { font-style: italic; color: var(--faint); }
+
+    section.page-section { padding: 4rem 0; border-bottom: 1px solid var(--rule); }
+    .section-title { font-family: var(--serif); font-size: 1.45rem; font-weight: 700; color: var(--text); margin-bottom: 2rem; letter-spacing: -0.01em; }
+
+    .streams { display: flex; flex-direction: column; gap: 2.25rem; }
+    .stream-title { font-family: var(--serif); font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 0.45rem; line-height: 1.35; }
+    .stream-body { font-size: 0.9rem; color: var(--mid); line-height: 1.7; max-width: 640px; margin-bottom: 0.5rem; }
+    .stream-body strong { color: var(--text); font-weight: 600; }
+    .stream-papers { font-size: 0.78rem; color: var(--faint); }
+    .stream-papers .award { color: var(--amber); font-weight: 600; }
+
+    .projects { display: flex; flex-direction: column; margin-top: 3rem; }
+    .projects-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; color: var(--text); letter-spacing: -0.01em; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+    .project-item { padding: 1.5rem 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 150px 1fr; gap: 2rem; }
+    .project-name { font-family: var(--serif); font-size: 0.92rem; font-weight: 700; color: var(--text); margin-bottom: 0.2rem; }
+    .project-domain { font-size: 0.76rem; color: var(--faint); line-height: 1.5; }
+    .project-status-done { color: var(--green); font-size: 0.72rem; font-weight: 600; margin-top: 0.25rem; }
+    .project-status-wip  { color: var(--amber); font-size: 0.72rem; font-weight: 600; margin-top: 0.25rem; }
+    .project-desc { font-size: 0.88rem; color: var(--mid); line-height: 1.65; margin-bottom: 0.35rem; }
+    .project-pub { font-size: 0.76rem; color: var(--faint); }
+    .project-pub .award { color: var(--amber); font-weight: 600; }
+
+    #demo { background: #f5f3f0; }
+    .demo-toggle { display: flex; flex-wrap: wrap; margin-bottom: 1.5rem; border: 1px solid var(--rule); width: fit-content; }
+    .demo-btn {
+      font-family: var(--sans); font-size: 0.82rem;
+      padding: 0.4rem 1.1rem; background: none; border: none;
+      border-right: 1px solid var(--rule); color: var(--mid);
+      cursor: pointer; transition: all 0.15s;
+    }
+    .demo-btn:last-child { border-right: none; }
+    .demo-btn.active { background: var(--text); color: var(--bg); }
+    .demo-btn:not(.active):hover { background: #f0ede8; }
+    .demo-panel { display: none; }
+    .demo-panel.active { display: grid; grid-template-columns: 1fr 200px; gap: 2.5rem; align-items: start; }
+    .demo-col-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--faint); margin-bottom: 0.65rem; }
+    .demo-col-label-mt { margin-top: 1.1rem; }
+    .demo-col-note { font-size: 0.68rem; color: var(--amber); font-style: italic; margin-left: 0.4rem; }
+
+    .demo-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .demo-table th { text-align: left; font-weight: 600; font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    .demo-table th.imputed { color: var(--amber); }
+    .demo-table td { padding: 0.4rem 0.6rem; color: var(--mid); border-bottom: 1px solid #f0ede8; font-variant-numeric: tabular-nums; }
+    .demo-table td.imputed { color: var(--amber); }
+    .demo-table tr:last-child td { border-bottom: none; }
+
+    .verdict { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.8rem 1rem; margin-bottom: 0.85rem; }
+    .verdict-ok  { background: #f0f7f3; }
+    .verdict-bad { background: #fdf2f2; }
+    .verdict-icon { font-size: 1rem; line-height: 1.4; flex-shrink: 0; }
+    .verdict-ok  .verdict-icon { color: var(--green); }
+    .verdict-bad .verdict-icon { color: var(--red); }
+    .verdict-title { font-size: 0.85rem; font-weight: 600; }
+    .verdict-ok  .verdict-title { color: var(--green); }
+    .verdict-bad .verdict-title { color: var(--red); }
+    .verdict-sub  { font-size: 0.78rem; color: var(--faint); }
+    .verdict-note { font-size: 0.82rem; color: var(--mid); line-height: 1.6; }
+
+    .dist-section { margin-bottom: 1.25rem; }
+    .dist-row { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.45rem; }
+    .dist-lbl { font-size: 0.72rem; color: var(--faint); width: 90px; flex-shrink: 0; }
+    .dist-track { flex: 1; height: 16px; background: #ede9e4; position: relative; }
+    .dist-bar { position: absolute; height: 100%; }
+    .dist-bar-llm  { background: #e07a5f; opacity: 0.7; }
+    .dist-bar-real { background: #81b29a; opacity: 0.7; }
+    .dist-tick { position: absolute; width: 1.5px; height: 100%; }
+    .dist-tick-llm  { background: #c0523a; }
+    .dist-tick-real { background: #4a9070; }
+    .dist-val { font-size: 0.72rem; width: 54px; text-align: right; flex-shrink: 0; }
+    .dist-val-bad { color: #c0523a; font-weight: 600; }
+    .dist-val-ok  { color: #4a9070; }
+    .dist-warning { font-size: 0.78rem; color: #b05030; line-height: 1.5; margin-top: 0.2rem; }
+
+    .corr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; margin-top: 1.1rem; }
+    .corr-cell { padding: 0.8rem 0.9rem; }
+    .corr-cell-bad { background: #fdf2f2; }
+    .corr-cell-ok  { background: #f0f7f3; }
+    .corr-label    { font-size: 0.7rem; color: var(--faint); margin-bottom: 0.3rem; }
+    .corr-val      { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; margin-bottom: 0.1rem; }
+    .corr-cell-bad .corr-val { color: var(--red); }
+    .corr-cell-ok  .corr-val { color: var(--green); }
+    .corr-expected { font-size: 0.7rem; color: var(--faint); margin-bottom: 0.25rem; }
+    .corr-flag     { font-size: 0.72rem; font-weight: 600; }
+    .corr-cell-bad .corr-flag { color: var(--red); }
+    .corr-cell-ok  .corr-flag { color: var(--green); }
+
+    .issue-item { margin-bottom: 0.5rem; padding: 0.65rem 0.85rem; background: #fdf2f2; }
+    .issue-type { font-size: 0.67rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); margin-bottom: 0.15rem; }
+    .issue-text { font-size: 0.78rem; color: var(--mid); line-height: 1.5; }
+    .demo-caption { margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid var(--rule); font-size: 0.8rem; color: var(--faint); font-style: italic; }
+
+    .pub-list { display: flex; flex-direction: column; }
+    .pub-item { padding: 1.4rem 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 50px 1fr; gap: 1.25rem; }
+    .pub-item:last-child { border-bottom: 1px solid var(--rule); }
+    .pub-year { font-size: 0.78rem; color: var(--faint); padding-top: 0.1rem; font-variant-numeric: tabular-nums; }
+    .pub-title { font-family: var(--serif); font-size: 0.92rem; font-weight: 400; color: var(--text); line-height: 1.5; margin-bottom: 0.25rem; }
+    .pub-authors { font-size: 0.78rem; color: var(--faint); margin-bottom: 0.15rem; line-height: 1.5; }
+    .pub-authors strong { color: var(--mid); font-weight: 600; }
+    .pub-venue { font-size: 0.78rem; color: var(--mid); }
+    .pub-award { color: var(--amber); font-weight: 600; }
+
+    .teaching-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .t-col-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); margin-bottom: 1.25rem; padding-bottom: 0.65rem; border-bottom: 1px solid var(--rule); }
+    .t-item { padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
+    .t-item:last-child { border-bottom: none; }
+    .t-role   { font-family: var(--serif); font-size: 0.9rem; font-weight: 700; color: var(--text); margin-bottom: 0.1rem; }
+    .t-course { font-size: 0.83rem; color: var(--mid); margin-bottom: 0.1rem; }
+    .t-meta   { font-size: 0.76rem; color: var(--faint); }
+
+    footer { padding: 2.25rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-left  { font-family: var(--serif); font-size: 0.88rem; color: var(--mid); }
+    .footer-links { display: flex; gap: 1.5rem; list-style: none; }
+    .footer-links a { font-size: 0.8rem; color: var(--faint); text-decoration: none; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--amber); }
+    .footer-right { font-size: 0.76rem; color: var(--faint); text-align: right; }
+
+    @keyframes fadeup {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 820px) {
+      .nav-inner, .page { padding-left: 1.5rem; padding-right: 1.5rem; }
+      #hero { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 5rem; }
+      .hero-right { order: -1; }
+      .teaching-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .project-item { grid-template-columns: 1fr; gap: 0.4rem; }
+      .pub-item { grid-template-columns: 40px 1fr; gap: 1rem; }
+      .demo-panel.active { grid-template-columns: 1fr; }
+      .corr-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 520px) {
+      .nav-links { display: none; }
+      .hero-name { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-name">Madhav Sachdeva</a>
+    <ul class="nav-links">
+      <li><a href="#research">Research</a></li>
+      <li><a href="#demo">Demo</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#" onclick="revealEmail();return false;">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page">
+
+  <div id="hero">
+    <div class="hero-left">
+      <h1 class="hero-name">Madhav Sachdeva</h1>
+      <p class="hero-role">PhD Researcher in Human-Centered Visual Analytics, University of Zurich</p>
+      <p class="hero-bio">I build <strong>interactive systems</strong> that let domain experts explore complex data and find meaningful patterns, without needing to write code.</p>
+
+      <div class="bio-tabs">
+        <button class="bio-tab" onclick="showTab(event,'story')">My Story</button>
+        <button class="bio-tab active" onclick="showTab(event,'motivation')">Motivation</button>
+        <button class="bio-tab" onclick="showTab(event,'research')">My Research</button>
+      </div>
+
+      <div id="tab-story" class="bio-panel">
+        Having lived across four culturally diverse countries, I am shaped by international experiences that taught me to think across boundaries. In Switzerland, one of the world's most innovative countries, I aim to bring my expertise in data science and grow research fueling future innovations.
+      </div>
+      <div id="tab-motivation" class="bio-panel active">
+        Most analysis tools are built for data scientists. Most domain experts aren't data scientists, and they shouldn't need to be. A cardiologist who has seen 10,000 patients holds intuitions no model can replicate. My work is about closing that gap: giving experts the ability to steer analysis, interrogate results, and trust what they find, on their own terms.
+      </div>
+      <div id="tab-research" class="bio-panel">
+        My PhD focuses on <strong>relation discovery</strong>: how experts find and validate meaningful connections in high-dimensional data. I study flexible traversal between individual records and patterns, multi-granularity validation, and end-to-end workflows that keep humans in control. Six case studies across three domains.
+      </div>
+
+      <div class="hero-links">
+        <a id="eml-link" onclick="revealEmail()" title="Click to reveal email">Email</a>
+        <a href="https://www.linkedin.com/in/madhav-sachdeva-18ba29218/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://orcid.org/0000-0002-9840-7735" target="_blank" rel="noopener">ORCID</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <p class="highlights-label">Top Highlights</p>
+      <div class="highlight-item">
+        <p class="highlight-title">Best Paper Award</p>
+        <p class="highlight-desc">First author, EuroVA @ EuroVis 2025<br><em>Design Space for LLM Data Validation</em></p>
+      </div>
+      <div class="highlight-item">
+        <p class="highlight-title">Honorable Mention</p>
+        <p class="highlight-desc">First author, VMV 2025<br><em>Val-LLM: Visual Validation of LLM Data</em></p>
+      </div>
+      <div class="highlight-item">
+        <p class="highlight-title">CHF 60,000 Grant</p>
+        <p class="highlight-desc">UZH CanDoc Personal Grant<br><em>PhD Research Funding</em></p>
+      </div>
+    </div>
+  </div>
+
+  <section id="research" class="page-section reveal">
+    <h2 class="section-title">Research</h2>
+    <div class="streams">
+      <div class="stream">
+        <h3 class="stream-title">Giving domain experts control over their own data</h3>
+        <p class="stream-body">Most analysis tools require coding skills most domain experts don't have. I build systems where domain experts configure models, steer similarity searches, and explore correlations directly, without a data scientist in the middle.</p>
+        <p class="stream-papers">LFPeers (Computers &amp; Graphics, 2023) · Tag-Xplore (EuroVA 2024) · BridgED (VIS4DH @ IEEE VIS 2025)</p>
+      </div>
+      <div class="stream">
+        <h3 class="stream-title">LLM-generated data looks right (...until it isn't)</h3>
+        <p class="stream-body">Language models produce synthetic data that passes a quick visual check but carries subtle errors: shifted distributions, inverted correlations. I built the <strong>first systematic validation framework</strong> using visual analytics for LLM-generated tabular data</p>
+        <p class="stream-papers">Val-LLM <span class="award">(Honorable Mention, VMV 2025)</span> · Design Space <span class="award">(Best Paper, EuroVA 2025)</span></p>
+      </div>
+      <!-- <div class="stream">
+        <h3 class="stream-title">Hidden decisions influence what you find</h3>
+        <p class="stream-body">Preprocessing choices like missing value handling, normalisation, and transformation are rarely documented yet the same dataset handled two ways can produce opposite conclusions. My work makes these <strong>decisions visible and steerable</strong> before they become findings.</p>
+        <p class="stream-papers">Preprocessing Study, in progress</p>
+      </div> -->
+    </div>
+
+    <div class="projects">
+      <p class="projects-title">Systems and Case Studies</p>
+      <div class="project-item">
+        <div>
+          <p class="project-name">LFPeers</p>
+          <p class="project-domain">Healthcare, Finance, Time-series</p>
+          <p class="project-status-done">Completed</p>
+        </div>
+        <div>
+          <p class="project-desc">Two-stage system for temporal similarity search and peer group exploration across multivariate time-series data.</p>
+          <p class="project-pub">Computers &amp; Graphics, vol. 115, 2023</p>
+        </div>
+      </div>
+      <div class="project-item">
+        <div>
+          <p class="project-name">Val-LLM</p>
+          <p class="project-domain">LLM Validation, Tabular Data</p>
+          <p class="project-status-done">Completed</p>
+        </div>
+        <div>
+          <p class="project-desc">Three-granularity visual validation system for LLM-generated tabular data, from individual records to attribute-level correlation checks.</p>
+          <p class="project-pub"><span class="award">Honorable Mention</span>, VMV 2025 · <span class="award">Best Paper</span>, EuroVA 2025</p>
+        </div>
+      </div>
+      <div class="project-item">
+        <div>
+          <p class="project-name">Tag-Xplore</p>
+          <p class="project-domain">Digital Humanities, TEI-XML</p>
+          <p class="project-status-done">Completed</p>
+        </div>
+        <div>
+          <p class="project-desc">Visual analytics for exploring annotation practices across heterogeneous digital scholarly editions via five coordinated views.</p>
+          <p class="project-pub">EuroVA @ EuroVis 2024</p>
+        </div>
+      </div>
+      <div class="project-item">
+        <div>
+          <p class="project-name">BridgED</p>
+          <p class="project-domain">Digital Libraries, Open Research Data</p>
+          <p class="project-status-done">Completed</p>
+        </div>
+        <div>
+          <p class="project-desc">Design study for digital librarians defining connection types and connectivity metrics across heterogeneous scholarly editions.</p>
+          <p class="project-pub">VIS4DH Workshop @ IEEE VIS 2025</p>
+        </div>
+      </div>
+      <div class="project-item">
+        <div>
+          <p class="project-name">Scorepion</p>
+          <p class="project-domain">Multi-Granularity Navigation</p>
+          <p class="project-status-wip">In Progress</p>
+        </div>
+        <div>
+          <p class="project-desc">Extends Val-LLM across all five granularity levels with scatter plots, parallel coordinates, PCA projections, and correlation heatmaps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="page-section reveal">
+    <h2 class="section-title">Val-LLM in action</h2>
+    <p style="font-size:0.9rem;color:var(--mid);max-width:580px;margin-bottom:2rem;line-height:1.7;">A real patient dataset with one LLM-imputed column: missing cholesterol values filled in by a language model. The values look clinically plausible. Toggle to see what Val-LLM finds when it checks them against patient context.</p>
+
+    <div class="demo-toggle">
+      <button class="demo-btn active" onclick="setDemo('without')">Without validation</button>
+      <button class="demo-btn" onclick="setDemo('with')">With Val-LLM</button>
+    </div>
+
+    <div id="demo-without" class="demo-panel active">
+      <div>
+        <p class="demo-col-label">Patient records: real data with LLM-imputed cholesterol <span class="demo-col-note">* imputed by LLM</span></p>
+        <table class="demo-table">
+          <thead>
+            <tr><th>Patient</th><th>Age</th><th>BMI</th><th>BP</th><th class="imputed">Cholesterol *</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>P-001</td><td>52</td><td>22.1</td><td>118</td><td class="imputed">184</td></tr>
+            <tr><td>P-002</td><td>61</td><td>31.4</td><td>142</td><td class="imputed">191</td></tr>
+            <tr><td>P-003</td><td>47</td><td>27.8</td><td>131</td><td class="imputed">188</td></tr>
+            <tr><td>P-004</td><td>58</td><td>34.2</td><td>155</td><td class="imputed">195</td></tr>
+            <tr><td>P-005</td><td>44</td><td>24.6</td><td>122</td><td class="imputed">180</td></tr>
+            <tr><td>P-006</td><td>67</td><td>29.1</td><td>148</td><td class="imputed">193</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="verdict verdict-ok">
+          <span class="verdict-icon">✓</span>
+          <div><div class="verdict-title">Looks good</div><div class="verdict-sub">Values within clinical range</div></div>
+        </div>
+        <p class="verdict-note">All imputed cholesterol values fall between 180 and 200 mg/dL. Nothing obviously wrong.</p>
+      </div>
+    </div>
+
+    <div id="demo-with" class="demo-panel">
+      <div>
+        <p class="demo-col-label">Context check: does imputed cholesterol reflect BMI?</p>
+        <div class="dist-section">
+          <div class="dist-row">
+            <span class="dist-lbl">Real data</span>
+            <div class="dist-track">
+              <div class="dist-bar dist-bar-real" style="left:5%;width:62%"></div>
+              <div class="dist-tick dist-tick-real" style="left:36%"></div>
+            </div>
+            <span class="dist-val dist-val-ok">r = +0.62</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-lbl">LLM-imputed</span>
+            <div class="dist-track">
+              <div class="dist-bar dist-bar-llm" style="left:40%;width:8%"></div>
+              <div class="dist-tick dist-tick-llm" style="left:44%"></div>
+            </div>
+            <span class="dist-val dist-val-bad">r = +0.08</span>
+          </div>
+          <p class="dist-warning">In real clinical data, BMI and cholesterol correlate strongly. The LLM generated plausible values in isolation but ignored patient context entirely.</p>
+        </div>
+        <p class="demo-col-label demo-col-label-mt">Correlation with other real attributes</p>
+        <div class="corr-grid">
+          <div class="corr-cell corr-cell-bad">
+            <div class="corr-label">Imputed chol. vs BMI</div>
+            <div class="corr-val">r = +0.08</div>
+            <div class="corr-expected">Expected: r ~ +0.62</div>
+            <div class="corr-flag">Context ignored</div>
+          </div>
+          <div class="corr-cell corr-cell-bad">
+            <div class="corr-label">Imputed chol. vs BP</div>
+            <div class="corr-val">r = +0.11</div>
+            <div class="corr-expected">Expected: r ~ +0.48</div>
+            <div class="corr-flag">Context ignored</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="verdict verdict-bad">
+          <span class="verdict-icon">!</span>
+          <div><div class="verdict-title">1 issue found</div><div class="verdict-sub">Contextual mismatch</div></div>
+        </div>
+        <div class="issue-item">
+          <div class="issue-type">Context mismatch</div>
+          <div class="issue-text">Imputed cholesterol values are clinically plausible in isolation but show near-zero correlation with BMI and blood pressure, relationships that are strong in the real data. The LLM generated values without grounding them in patient context.</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="demo-caption">The imputed values pass a basic range check. Val-LLM checks whether they make sense given each patient's real attributes, and finds they do not.</p>
+  </section>
+
+  <section id="publications" class="page-section reveal">
+    <h2 class="section-title">Publications</h2>
+    <div class="pub-list">
+      <div class="pub-item">
+        <div class="pub-year">2026</div>
+        <div>
+          <p class="pub-title">Systematic Validation of LLM-Generated Structured Data: A Design Space and Remaining Challenges</p>
+          <p class="pub-authors"><strong>M. Sachdeva</strong>, C. Narayanan, M. Wiedenkeller, J. Sedlakova, J. Bernard</p>
+          <p class="pub-venue">Computers &amp; Graphics</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2025</div>
+        <div>
+          <p class="pub-title">Val-LLM: A Visual Analytics Approach for the Critical Validation of LLM-Generated Tabular Data</p>
+          <p class="pub-authors"><strong>M. Sachdeva</strong>, C. Narayanan, M. Wiedenkeller, J. Sedlakova, J. Bernard</p>
+          <p class="pub-venue">Vision, Modeling, and Visualization (VMV) · <span class="pub-award">Honorable Mention</span></p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2025</div>
+        <div>
+          <p class="pub-title">A Design Space for the Critical Validation of LLM-Generated Tabular Data</p>
+          <p class="pub-authors"><strong>M. Sachdeva</strong>, C. Narayanan, M. Wiedenkeller, J. Sedlakova, J. Bernard</p>
+          <p class="pub-venue">EuroVA @ EuroVis 2025 · <span class="pub-award">Best Paper</span></p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2025</div>
+        <div>
+          <p class="pub-title">Exploring Multi-Faceted Connections Between Heterogeneous Digital Scholarly Editions: A Data-First Design Study</p>
+          <p class="pub-authors"><strong>M. Sachdeva</strong>, M. Blum, Y. Stricker, R. Mumenthaler, J. Bernard</p>
+          <p class="pub-venue">VIS4DH Workshop @ IEEE VIS 2025</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2025</div>
+        <div>
+          <p class="pub-title">HAXplorer: Interactive Visual Exploration of Hierarchical Item and Attribute Spaces</p>
+          <p class="pub-authors">M. Blum, J. Blum, <strong>M. Sachdeva</strong>, J. Bernard</p>
+          <p class="pub-venue">Computers &amp; Graphics, vol. 129</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2024</div>
+        <div>
+          <p class="pub-title">Informfully: Research Platform for Reproducible User Studies</p>
+          <p class="pub-authors">L. Heitz, J. A. Croci, <strong>M. Sachdeva</strong>, A. Bernstein</p>
+          <p class="pub-venue">ACM Conference on Recommender Systems (RecSys 2024)</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2024</div>
+        <div>
+          <p class="pub-title">Tag-Xplore: Interactive Exploration of Annotation Practices in Digital Editions</p>
+          <p class="pub-authors">M. Blum, <strong>M. Sachdeva</strong>, Y. Stricker, R. Mumenthaler, J. Bernard</p>
+          <p class="pub-venue">EuroVA @ EuroVis 2024</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2023</div>
+        <div>
+          <p class="pub-title">LFPeers: Temporal Similarity Search and Result Exploration</p>
+          <p class="pub-authors"><strong>M. Sachdeva</strong>, J. Burmeister, J. Kohlhammer, J. Bernard</p>
+          <p class="pub-venue">Computers &amp; Graphics, vol. 115</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2023</div>
+        <div>
+          <p class="pub-title">How Applicable Are Attribute-Based Approaches for Human-Centered Ranking Creation?</p>
+          <p class="pub-authors">C. M. Barth, J. Schmid, I. Al-Hazwani, <strong>M. Sachdeva</strong>, L. Cibulski, J. Bernard</p>
+          <p class="pub-venue">Computers &amp; Graphics, vol. 114</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2023</div>
+        <div>
+          <p class="pub-title">ORD-Xplore: Bridging Open Research Data Collections Through Modality Abstractions</p>
+          <p class="pub-authors"><strong>M. Sachdeva</strong>, M. Blum, Y. Stricker, T. Schreck, R. Mumenthaler, J. Bernard</p>
+          <p class="pub-venue">EuroVisPosters 2023</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2022</div>
+        <div>
+          <p class="pub-title">A Design Space for Explainable Ranking and Ranking Models</p>
+          <p class="pub-authors">I. Al-Hazwani, J. Schmid, <strong>M. Sachdeva</strong>, J. Bernard</p>
+          <p class="pub-venue">arXiv preprint arXiv:2205.15305</p>
+        </div>
+      </div>
+      <div class="pub-item">
+        <div class="pub-year">2022</div>
+        <div>
+          <p class="pub-title">Comparing Item-Based and Attribute-Based Approaches for Human-Centered Ranking Creation</p>
+          <p class="pub-authors">C. M. Barth, J. Schmid, I. Al-Hazwani, <strong>M. Sachdeva</strong>, L. Cibulski, J. Bernard</p>
+          <p class="pub-venue">SSRN preprint 4251266</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="teaching" class="page-section reveal">
+    <h2 class="section-title">Teaching and Talks</h2>
+    <div class="teaching-grid">
+      <div>
+        <p class="t-col-label">Teaching</p>
+        <div class="t-item">
+          <p class="t-role">Lead Teaching Assistant</p>
+          <p class="t-course">Visual Analytics Seminar (3 ECTS)</p>
+          <p class="t-meta">Spring and Fall, multiple years</p>
+        </div>
+        <div class="t-item">
+          <p class="t-role">Teaching Assistant</p>
+          <p class="t-course">Interactive Visual Data Analytics (6 ECTS)</p>
+          <p class="t-meta">Fall, multiple years</p>
+        </div>
+        <div class="t-item">
+          <p class="t-role">Student Supervision</p>
+          <p class="t-course">15 students across MSc thesis, BSc thesis, and independent study</p>
+        </div>
+        <div class="t-item">
+          <p class="t-role">Workshop Facilitator</p>
+          <p class="t-course">3 workshops, Digital Society Initiative</p>
+        </div>
+      </div>
+      <div>
+        <p class="t-col-label">Invited Talks</p>
+        <div class="t-item">
+          <p class="t-role">Critical Validation of LLMs</p>
+          <p class="t-course">Certificate of Advanced Studies in Generative AI</p>
+          <p class="t-meta">University of Zurich, 2026</p>
+        </div>
+        <div class="t-item">
+          <p class="t-role">ORD-Xplore: Exploring Heterogeneous Open Research Data</p>
+          <p class="t-course">Certificate of Advanced Studies in Generative AI</p>
+          <p class="t-meta">University of Zurich, 2024</p>
+        </div>
+        <div class="t-item">
+          <p class="t-role">Group Representative</p>
+          <p class="t-course">UZH.ai (AI initiative at the University of Zurich)</p>
+          <p class="t-meta">University of Zurich, 2026</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="footer-left">Madhav Sachdeva</p>
+    <ul class="footer-links">
+      <li><a href="#" id="footer-eml" onclick="revealEmail();return false;">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/madhav-sachdeva-18ba29218/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://orcid.org/0000-0002-9840-7735" target="_blank" rel="noopener">ORCID</a></li>
+    </ul>
+    <p class="footer-right">University of Zurich, Institute for Informatics<br>Binzmühlestrasse 14, 8050 Zurich</p>
+  </footer>
+
+</div>
+
+<script>
+  function revealEmail() {
+    var addr = 'sachdeva' + '@' + 'ifi.uzh.ch';
+    var a = document.getElementById('eml-link');
+    var f = document.getElementById('footer-eml');
+    if (a) { a.href = 'mailto:' + addr; a.textContent = addr; }
+    if (f) { f.href = 'mailto:' + addr; f.textContent = addr; }
+  }
+
+  function showTab(e, id) {
+    var panel = document.getElementById('tab-' + id);
+    var isActive = panel.classList.contains('active');
+    document.querySelectorAll('.bio-tab').forEach(function(b) { b.classList.remove('active'); });
+    document.querySelectorAll('.bio-panel').forEach(function(p) { p.classList.remove('active'); });
+    if (!isActive) {
+      panel.classList.add('active');
+      e.currentTarget.classList.add('active');
+    }
+  }
+
+  function setDemo(mode) {
+    document.getElementById('demo-without').classList.toggle('active', mode === 'without');
+    document.getElementById('demo-with').classList.toggle('active', mode === 'with');
+    document.querySelectorAll('.demo-btn').forEach(function(b, i) {
+      b.classList.toggle('active', (i === 0 && mode === 'without') || (i === 1 && mode === 'with'));
+    });
+  }
+
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+</script>
+
+</body>
+</html>
